@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #241A16;    /* tekst, donkerbruin in plaats van zwart */
+  --color-paper: #FBF7F0;  /* achtergrond */
+  --color-card: #FFFFFF;   /* kaarten en velden */
+  --color-rust: #A6401F;   /* primair: knoppen, actieve staat */
+  --color-ember: #D98A2B;  /* accent: progressie-hint */
+  --color-clay: #E3D3C4;   /* randen en scheidingslijnen */
+  --color-olive: #5A6B4A;  /* afgerond en bevestigingen */
+
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-log: var(--font-newsreader), ui-serif, Georgia, serif;
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-display);
+  }
+
+  /* Getallen lijnen uit in kolommen, ook als de cijfers verschillen. */
+  .tnum {
+    font-family: var(--font-log);
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+
+  /* Zichtbare focus voor wie met een toetsenbord werkt. */
+  :focus-visible {
+    outline: 2px solid var(--color-rust);
+    outline-offset: 2px;
+  }
+
+  /* Geen spinners op getalvelden; die zijn te klein voor een duim. */
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
